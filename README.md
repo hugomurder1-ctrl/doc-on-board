@@ -7,3 +7,10 @@ Built from sources kept outside this repository; do not edit `index.html` by han
 ## Entrance screen
 
 `entrance/index.html`: the animated entrance projection (live SVG animation, loops forever, offline). Open it in Chrome and click once for full screen.
+
+## Workshop timers (Block B, 20 minutes)
+
+- `timer/terminal-1/`: Terminal 1 (upper floor, big room), Workshop 1 CPR & AED in the aisle + Workshop 2 The emergency medical kit.
+- `timer/terminal-2/`: Terminal 2 (upper floor, small room), Workshop 3 Vital signs and oxygen.
+- Keys: Space start/pause · R reset · ↑/↓ ±1 min · F full screen. `?min=25` changes the length. Chime at 2 minutes left and at the end.
+- `timer/` (no subfolder) is the older version with a room picker.
