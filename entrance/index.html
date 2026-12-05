@@ -42,14 +42,25 @@ function flag(t) {
     d += 'Z';
   }
   s += `<path d="${d}" fill="${wh}"/>`;
-  // the sword: blade toward the hoist, hilt and guard toward the fly
-  const sw = 3.0;
-  const blade = []; for (let i = 0; i <= 14; i++) blade.push(P(0.14 + 0.62 * i / 14, 0.72 - 0.035 * Math.sin(Math.PI * i / 14)));
-  const g1 = P(0.76, 0.64), g2 = P(0.76, 0.80);
-  const hl = []; for (let i = 0; i <= 4; i++) hl.push(P(0.76 + 0.09 * i / 4, 0.72 - 0.03 * i / 4));
-  s += `<polyline points="${poly(blade)}" fill="none" stroke="${wh}" stroke-width="${sw}" stroke-linecap="round"/>`;
-  s += `<line x1="${g1[0].toFixed(1)}" y1="${g1[1].toFixed(1)}" x2="${g2[0].toFixed(1)}" y2="${g2[1].toFixed(1)}" stroke="${wh}" stroke-width="${sw}" stroke-linecap="round"/>`;
-  s += `<polyline points="${poly(hl)}" fill="none" stroke="${wh}" stroke-width="${sw * 1.6}" stroke-linecap="round"/>`;
+  // the sword as on the national flag: a long, slightly curved Arabian blade, point toward the hoist and
+  // lifting gently at the tip; a crossguard with turned-back ends, a short grip and a pommel that curls down
+  const shape = pts => { let q = ''; pts.forEach(([u, v], i) => { const r = P(u, v); q += (i ? 'L' : 'M') + r[0].toFixed(1) + ' ' + r[1].toFixed(1); }); return q + 'Z'; };
+  const UT = 0.15, UH = 0.745, VB = 0.715;           // tip, hilt end of blade, blade line
+  const spine = u => VB - 0.05 * Math.pow((UH - u) / (UH - UT), 2.2);   // curve rises toward the point
+  const back = [], edge = [];
+  for (let i = 0; i <= 24; i++) {
+    const u = UT + (UH - UT) * i / 24, f = (u - UT) / (UH - UT);
+    const wdt = 0.046 * Math.min(1, 0.25 + 0.75 * Math.sqrt(f));       // widens from the point to the hilt
+    back.push([u, spine(u) - wdt * 0.35]);
+    edge.push([u, spine(u) + wdt * 0.65]);
+  }
+  const blade = [[UT - 0.012, spine(UT) - 0.012], ...back, ...edge.reverse()];
+  const guard = [[UH, VB - 0.075], [UH + 0.010, VB - 0.085], [UH + 0.018, VB - 0.070], [UH + 0.016, VB + 0.060],
+                 [UH + 0.010, VB + 0.080], [UH - 0.002, VB + 0.072], [UH + 0.004, VB + 0.052], [UH + 0.004, VB - 0.058]];
+  const grip = [[UH + 0.016, VB - 0.016], [UH + 0.090, VB - 0.010], [UH + 0.092, VB + 0.022], [UH + 0.016, VB + 0.020]];
+  const pommel = [[UH + 0.088, VB - 0.014], [UH + 0.110, VB - 0.012], [UH + 0.124, VB + 0.010], [UH + 0.122, VB + 0.045],
+                  [UH + 0.110, VB + 0.060], [UH + 0.104, VB + 0.048], [UH + 0.108, VB + 0.026], [UH + 0.100, VB + 0.020], [UH + 0.090, VB + 0.022]];
+  s += `<path d="${shape(blade)}${shape(guard)}${shape(grip)}${shape(pommel)}" fill="${wh}"/>`;
   // soft folds that travel with the wave
   for (let k = 0; k < 3; k++) {
     const u0 = ((k / 3 + (ph / TAU) / 1.6 * 1.11) % 1) * 0.9 + 0.05;
