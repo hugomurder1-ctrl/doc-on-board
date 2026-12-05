@@ -12,5 +12,6 @@ Built from sources kept outside this repository; do not edit `index.html` by han
 
 - `timer/terminal-1/`: Terminal 1 (upper floor, big room), Workshop 1 CPR & AED in the aisle + Workshop 2 The emergency medical kit.
 - `timer/terminal-2/`: Terminal 2 (upper floor, small room), Workshop 3 Vital signs and oxygen.
-- Keys: Space start/pause · R reset · ↑/↓ ±1 min · F full screen. `?min=25` changes the length. Chime at 2 minutes left and at the end.
+- Keys: Space start/pause · N cabin sound on/off · R reset · ↑/↓ ±1 min · F full screen. `?min=25` changes the length. Chime at 2 minutes left and at the end.
+- Cabin sound: a synthesized engine and airflow bed (no audio file), fades in when the timer starts, out on pause and at zero. On by default; the choice is remembered per computer.
 - `timer/` (no subfolder) is the older version with a room picker.
